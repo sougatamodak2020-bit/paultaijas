@@ -1,0 +1,8 @@
+{
+  "name": "PaulTaijas",
+  "description": "Premium shop for high-quality Indian metal items. Handcrafted heritage for the modern world.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

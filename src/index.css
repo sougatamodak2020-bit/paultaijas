@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  /* Luxury / Prestige Palette */
+  --color-kansa-50: #0A0A0A;
+  --color-kansa-100: #111111;
+  --color-kansa-200: #1a1a1a;
+  --color-kansa-500: #E6E1D6;
+  --color-kansa-900: #E6E1D6;
+
+  --color-tamra-400: #B87333;
+  --color-tamra-600: #B87333;
+
+  --color-peetal-400: #D4AF37;
+  --color-peetal-600: #D4AF37;
+
+  --color-loha-500: #C72A09;
+  --color-loha-700: #8B1D06;
+
+  --color-patina-400: #31EF07;
+  --color-patina-600: #1FB805;
+
+  --color-rajat-50: #FAFAFA;
+  --color-rajat-100: #F5F5F5;
+  --color-rajat-200: rgba(230, 225, 214, 0.1);
+  --color-rajat-300: rgba(230, 225, 214, 0.2);
+  --color-rajat-500: rgba(230, 225, 214, 0.4);
+  --color-rajat-700: rgba(230, 225, 214, 0.6);
+  --color-rajat-900: #050505;
+
+  /* Typography */
+  --font-display: "Clash Display", "Inter", sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "General Sans", "Inter", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  /* Animations & Easings (Metal Physics) */
+  --ease-metal: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-forge: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-quench: cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-kansa-50 text-kansa-900 font-sans selection:bg-tamra-400 selection:text-white;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tighter;
+  }
+}
+
+/* Global Dot Pattern Overlay */
+.metal-noise {
+  @apply fixed inset-0 z-[9999] pointer-events-none opacity-5;
+  background-image: radial-gradient(#ffffff 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .text-hero {
+    @apply font-serif;
+    font-size: clamp(4rem, 12vw, 16rem);
+    line-height: 0.85;
+  }
+  
+  .glass-button {
+    @apply inline-flex items-center px-10 py-4 bg-[#E6E1D6] text-black transition-all duration-500 
+           hover:bg-kansa-900 hover:text-kansa-50
+           font-display font-semibold text-[11px] uppercase tracking-[0.2em];
+  }
+
+  .liquid-button {
+    @apply bg-[#E6E1D6] text-black transition-all duration-700 relative overflow-hidden;
+    box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.3);
+  }
+
+  .liquid-button::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/80 to-transparent -translate-x-full transition-transform duration-1000 ease-quench;
+  }
+
+  .liquid-button:hover::before {
+    @apply translate-x-full;
+  }
+  
+  .liquid-button::after {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-700;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.6) 0%, transparent 50%);
+  }
+
+  .liquid-button:hover::after {
+    @apply opacity-100;
+  }
+
+  .liquid-button:hover {
+    @apply scale-[1.02] shadow-[0_20px_40px_-15px_rgba(212,175,55,0.4)];
+  }
+
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+}
+
